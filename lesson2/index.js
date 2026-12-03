@@ -52,6 +52,17 @@ app.post("/tasks", (req, res) => {
   return res.status(201).json(newTask);
 });
 
+app.get("/tasks/:id", (req, res) => {
+  const taskId = parseInt(req.params.id); // Отримати ID завдання з параметрів маршруту
+  const task = tasks.find((t) => t.id === taskId); // Знайти завдання за його ID
+
+  if (!task) {
+    return res.status(404).json({ error: "Завдання не знайдено" });
+  }
+
+  return res.status(200).json(task);
+});
+
 app.put("/tasks/:id", (req, res) => {
   const taskId = parseInt(req.params.id); // Отримати ID завдання з параметрів маршруту
   const updatedTask = req.body; // Отримати оновлені дані з тіла запиту
